@@ -115,3 +115,26 @@ Son dos muestras breves con frases distintas, sin semilla fijada ni control de c
 Una salida correcta supera las comprobaciones de formato, duración mínima de 0,3 s y amplitud RMS normalizada de al menos 0,005. Esto no mide inteligibilidad, pronunciación ni naturalidad. Si aparece `reached_limit: true`, acorta la frase. Si Metal agota la memoria, libera recursos antes de volver a intentar.
 
 Para ejecutar las pruebas unitarias sin pesos, red ni motor, usa `python3 -B -m unittest -v` desde la raíz. El archivo `.gitignore` limita por defecto los archivos nuevos a los cuatro archivos de este paquete.
+
+## Prompt maestro: recrea el estudio local de la Air
+
+Copia el bloque completo en un **agente de programación con acceso a terminal y archivos en tu Mac** (por ejemplo, Codex). El agente necesita permisos para instalar las dependencias y suficiente disco para el modelo. Un chat sin acceso a tu equipo puede darte el código, pero no instalarlo ni probarlo allí.
+
+```text
+Quiero que construyas y pruebes en mi Mac un estudio local de texto a voz con Fish Audio Drama 3. No me devuelvas solo un plan: si tienes acceso al equipo, implementa y prueba la app. Si no lo tienes, dilo y entrégame los archivos y pasos, sin afirmar que la instalaste.
+
+FUENTE Y ALCANCE
+Lee íntegro https://github.com/LLIXSs/drama3-macbook-air, incluidos README.md, run.py y test_run.py. Usa esa guía como fuente de versiones, URLs, tamaños, SHA-256 y parámetros. La app es una integración independiente: conserva «Built with Fish Audio», los créditos y las condiciones de los componentes. Antes de cualquier descarga, comprueba que el equipo sea Apple Silicon, revisa Python arm64 y el espacio libre, informa qué vas a instalar y pide confirmar la aceptación de la licencia de Fish Audio. No descargues desde espejos no verificados ni empaquetes los pesos o el motor con la app. Si ya tengo archivos compatibles, permite seleccionarlos y compruébalos en vez de bajarlos otra vez. No sobrescribas instalaciones, archivos ni configuraciones que ya existan. Si el equipo no es compatible o falta espacio, no adivines: indica el bloqueo.
+
+INFERENCIA
+Usa el motor macOS arm64/Metal y el GGUF fijados en el README. Reproduce primero el perfil documentado: expertos desde disco, bancos residentes desactivados, caché de ocho expertos por capa y los demás parámetros de run.py. No confundas huella de memoria con RSS ni prometas que otro equipo obtendrá las cifras de la Air. Valida tamaños y hashes antes de ejecutar artefactos. Usa el lanzador del repo como referencia y conserva sus comprobaciones; llama al proceso con argumentos, no construyas comandos de shell a partir de texto del usuario. Respeta el límite documentado de texto para la primera versión. Si la prueba se queda sin memoria, falla con un mensaje claro y no relances automáticamente con los bancos residentes.
+
+INTERFAZ
+Haz una web local sencilla, inspirada en el estilo de la Air: panel oscuro, limpio y sin cuentas. Pon «Drama 3 · Local» arriba, un editor de guion grande con contador, un botón «Cargar ejemplo» con texto neutro y controles «Generar» y «Cancelar». Muestra estados reales: verificando dependencias, generando, listo, cancelado o error; no inventes porcentajes. Debajo, reproductor y botón «Guardar WAV». En una sección plegable «Avanzado», muestra las rutas del motor y el modelo, el perfil y, después de cada generación, duración y memoria medida si el sistema la reporta. Si agregas un selector de tono, que solo muestre opciones soportadas y probadas; no simules funciones. Un solo trabajo a la vez. La primera versión usa la voz por defecto del modelo, sin voces, presets, muestras ni datos de LLIXS. No necesita micrófono ni clonación.
+
+PRIVACIDAD Y OPERACIÓN
+Sirve únicamente en 127.0.0.1, sin telemetría, CDN, API externa, túnel ni acceso desde la red local. La descarga inicial es el único paso que necesita Internet; la generación debe funcionar sin conexión. No registres guiones ni audio. Usa un directorio temporal por trabajo, limpia al cancelar o fallar y conserva los WAV solo cuando el usuario elija guardarlos. Advierte que el motor puede exponer el texto a otros procesos locales vía argumentos si usa --text. Incluye un comando claro para iniciar y detener la app, sin añadir servicios al inicio de sesión. Valida peticiones y rutas de salida, y evita sobrescribir archivos.
+
+VERIFICACIÓN Y ENTREGA
+Corre las pruebas unitarias, --check y --smoke. Luego abre la interfaz, genera «Hoy es un día tranquilo.», comprueba que el WAV se pueda reproducir y guardar, y prueba cancelar y el error de dependencias faltantes. Reporta los resultados reales y cualquier prueba que no hayas podido ejecutar. Entrega el código de la interfaz, instrucciones de un solo arranque, y la URL local. No publiques ni compartas nada automáticamente.
+```
